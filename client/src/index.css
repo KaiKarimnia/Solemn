@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #e9e8f1;
+--color-mist: #cfcde0;
+--color-ink: #16131f;
+--color-slate: #4d4a63;
+--color-cobalt: #5a55a8;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, sans-serif;
+  /* Emil's rule: built-in easings are too weak. These have more punch. */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html { scroll-behavior: smooth; scrollbar-color: var(--color-slate) var(--color-paper); }
+body { @apply bg-paper font-sans text-ink antialiased; }
+h1, h2, h3 { text-wrap: balance; }
+::selection { background: var(--color-cobalt); color: white; }
+:focus-visible { outline: 2px solid var(--color-cobalt); outline-offset: 3px; border-radius: 6px; }
+
+@layer components {
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 font-medium text-paper
+      transition-[transform,background-color] duration-150 ease-out-strong active:scale-[0.97]
+      disabled:cursor-not-allowed disabled:bg-mist disabled:text-slate disabled:active:scale-100;
+  }
+  .btn-quiet { @apply bg-transparent text-ink ring-1 ring-inset ring-ink/25; }
+  .chip {
+    @apply h-10 rounded-full px-4 text-sm font-medium text-slate ring-1 ring-inset ring-ink/15
+      transition-[transform,background-color,color] duration-150 ease-out-strong active:scale-[0.97]
+      aria-pressed:bg-ink aria-pressed:text-paper aria-pressed:ring-ink;
+  }
+  .field { @apply mt-1 h-12 w-full rounded-xl bg-white/70 px-4 text-base ring-1 ring-inset ring-ink/15 placeholder:text-slate/70; }
+  .field:focus-visible { outline-offset: 0; }
+}
+
+/* Hover only on devices that really hover, so taps on phones don't get stuck states. */
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):not(.btn-quiet):hover { background: var(--color-cobalt); }
+  .btn-quiet:hover { background: rgb(18 22 29 / 0.06); }
+  .chip[aria-pressed="false"]:hover { color: var(--color-ink); }
+  .card:hover .shoe { transform: rotate(-4deg) translateY(-4px); }
+}
+.shoe { transition: transform 220ms var(--ease-out-strong); }
+
+/* The one authored moment: the grid and hero arrive once, in a short stagger. */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(48px) rotate(4deg); } }
+@keyframes fade { from { opacity: 0; } }
+.rise { animation: rise 320ms var(--ease-out-strong) both; }
+.slide-in { animation: slide-in 650ms var(--ease-out-strong) both; }
+@media (prefers-reduced-motion: reduce) {
+  .rise, .slide-in { animation-name: fade; }
+  .shoe { transition: none; }
+}
