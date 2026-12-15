@@ -1,8 +1,18 @@
 {
-  "name": "solemn",
-  "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+	"name": "solemn",
+	"main": "worker/index.js",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat"],
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "single-page-application",
+		"run_worker_first": ["/api/*"]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "shop-db",
+			"database_id": "d7a4aabd-8a6c-4242-b9f0-1c3e4d52f73a"
+		}
+	]
 }
