@@ -2,82 +2,73 @@
 
 A modern online shoe store built for people with questionable self-control.
 
-Solemn is a full-stack e-commerce project featuring a React storefront, an Express API, and a clean, modern shopping experience.
+**Live demo:** solemn.kaikarimnia.workers.dev
+
+> This is a demo shop running Stripe in **test mode**. No real payments are taken.
+> At checkout, pay with the test card `4242 4242 4242 4242`, any future expiry date and any CVC.
+
+Solemn is a full-stack e-commerce project: a React storefront, an API running on Cloudflare Workers, a Cloudflare D1 database, and Stripe Checkout for payments.
 
 ## Tech Stack
 
 - **Frontend:** React, Vite, Tailwind CSS
-- **Backend:** Node.js, Express
-- **Languages:** JavaScript, HTML, CSS
+- **Backend:** Cloudflare Workers with Hono
+- **Database:** Cloudflare D1 (SQLite)
+- **Payments:** Stripe Checkout (test mode)
+- **Hosting:** Cloudflare, deployed automatically from GitHub on every push
 
 ## Features
 
-- Interactive shoe storefront
-- Product browsing and product descriptions
-- Express API for product data
-- Checkout endpoint with server-side price validation
-- Production build served by Express
+- Interactive shoe storefront with product browsing and descriptions
+- Shopping bag with size selection and sold-out sizes
+- Server-side validation of items, sizes and prices at checkout
+- Stripe Checkout payment flow, with payment verified server-side before an order is marked as paid
+- Orders and order items stored in D1
 
-## Getting Started
+## How It Works
 
-### Prerequisites
+1. The React app loads products from `/api/products`.
+2. At checkout, the Worker validates the bag against the database, saves a pending order and creates a Stripe Checkout session.
+3. After payment, Stripe sends the customer back and the Worker confirms the payment with Stripe before marking the order as paid.
 
-- Node.js and npm installed
+## Getting Started (local development)
 
-### Installation
-
-Clone the repository:
+Prerequisites: Node.js and npm.
 
 ```bash
 git clone https://github.com/KaiKarimnia/Solemn.git
 cd Solemn
-```
-
-Install dependencies:
-
-```bash
 npm install
 ```
 
-Start the development servers:
+Copy `.env.example` to `.env` and add your Stripe **test** secret key. Then start the dev servers:
 
 ```bash
 npm run dev
 ```
 
-The application runs locally at:
-
 - **Storefront:** http://localhost:5173
 - **API:** http://localhost:3001
 
-### Production
-
-Build the frontend and start the Express server:
-
-```bash
-npm run build
-npm start
-```
-
-The production application is served at http://localhost:3001.
+Local development uses an Express server with a local SQLite file. The live site uses the Worker in `worker/` with D1.
 
 ## Project Structure
 
 ```text
 Solemn/
-├── client/     # React storefront and Vite configuration
-├── server/     # Express API
+├── client/     # React storefront
+├── worker/     # Cloudflare Worker API (production)
+├── server/     # Express API and SQLite seed scripts (local development)
+├── wrangler.jsonc
 └── README.md
 ```
 
 ## Planned Improvements
 
-- Integrate a real database
-- Add Stripe Checkout for payment processing
 - Add product photography
 - Build an admin dashboard
+- Send order confirmation emails
 
 ## About
 
-Solemn is a personal web development project built to practice frontend and backend development, API integration, and e-commerce functionality.
-
+Solemn is a personal project built to practice full-stack development, serverless deployment and payment integration.
