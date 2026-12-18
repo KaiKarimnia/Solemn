@@ -212,6 +212,9 @@ export default function Cart({ cart, setCart, onClose }) {
               {error}
             </p>
           )}
+          <p className="mt-6 text-sm opacity-70">
+            Demo shop: pay with test card 4242 4242 4242 4242, any future date, any CVC.
+          </p>
           <div className="mt-auto flex gap-3 pt-8">
             <button
               type="button"
